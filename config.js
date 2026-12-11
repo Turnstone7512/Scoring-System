@@ -5,5 +5,6 @@ window.SCORING_SYSTEM_CONFIG = {
     { label: "Gink", email: "gink1222@gmail.com" },
     { label: "Lelia", email: "viola4378@gmail.com" },
     { label: "Grandma", email: "turnstone7512@gmail.com" },
+    { label: "Mumu", email: "turnstone7512@muse.ai" },
   ],
 };
