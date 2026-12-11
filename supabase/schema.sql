@@ -214,7 +214,7 @@ drop policy if exists "students admin delete" on public.students;
 create policy "students public read active"
   on public.students for select
   to anon, authenticated
-  using (is_deleted = false);
+  using (is_deleted = false or public.is_admin());
 
 create policy "students admin insert"
   on public.students for insert
@@ -240,7 +240,7 @@ drop policy if exists "score_items admin delete" on public.score_items;
 create policy "score_items public read active"
   on public.score_items for select
   to anon, authenticated
-  using (is_deleted = false);
+  using (is_deleted = false or public.is_admin());
 
 create policy "score_items admin insert"
   on public.score_items for insert
@@ -266,7 +266,7 @@ drop policy if exists "score_transactions admin delete" on public.score_transact
 create policy "score_transactions public read active"
   on public.score_transactions for select
   to anon, authenticated
-  using (is_deleted = false);
+  using (is_deleted = false or public.is_admin());
 
 create policy "score_transactions admin insert"
   on public.score_transactions for insert
@@ -293,7 +293,7 @@ drop policy if exists "student_measurements admin delete" on public.student_meas
 create policy "student_measurements public read active"
   on public.student_measurements for select
   to anon, authenticated
-  using (is_deleted = false);
+  using (is_deleted = false or public.is_admin());
 
 create policy "student_measurements public insert"
   on public.student_measurements for insert
