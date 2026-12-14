@@ -500,7 +500,7 @@
     const { data } = await authClient.auth.getUser();
     const user = data?.user;
     if (!user) return null;
-    let account = user.email || user.id;
+    let account = actorLabel(user.email) || user.id;
     try {
       const [profile] = await api(`/profiles?select=display_name&id=eq.${encodeURIComponent(user.id)}&limit=1`);
       account = profile?.display_name || account;
@@ -577,7 +577,7 @@
       isDeleted: row.is_deleted,
       createdAt: row.created_at,
       updatedAt: row.updated_at,
-      changedByAccount: row.changed_by_account || null,
+      changedByAccount: actorLabel(row.changed_by_account),
       student: row.student ? mapStudent(row.student) : null,
       scoreItem: row.score_item ? mapScoreItem(row.score_item) : (row.score_item_id ? null : {
         id: null,
@@ -611,6 +611,15 @@
     };
   }
 
+  function actorLabel(value) {
+    if (!value) return null;
+    const text = String(value);
+    if (!text.includes("@")) return text;
+    const accounts = window.SCORING_SYSTEM_CONFIG?.adminAccounts || [];
+    const match = accounts.find((item) => String(item.email || "").toLowerCase() === text.toLowerCase());
+    return match?.label || text.split("@")[0];
+  }
+
   function mapAuditLog(row) {
     return {
       id: row.id,
@@ -620,7 +629,7 @@
       oldValue: row.old_value,
       newValue: row.new_value,
       changedById: row.changed_by_id,
-      changedByAccount: row.changed_by_account,
+      changedByAccount: actorLabel(row.changed_by_account),
       createdAt: row.created_at,
     };
   }
