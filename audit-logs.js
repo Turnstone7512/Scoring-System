@@ -137,7 +137,7 @@ function insertAuditControls() {
 
 function renderAuditLogs() {
   const filtered = auditLogs.filter((log) => {
-    const haystack = `${log.tableName} ${log.recordId} ${log.action} ${formatAuditSearchText(log.oldValue)} ${formatAuditSearchText(log.newValue)}`.toLowerCase();
+    const haystack = `${log.tableName} ${log.recordId} ${log.action} ${log.changedByAccount || ""} ${formatAuditSearchText(log.oldValue)} ${formatAuditSearchText(log.newValue)}`.toLowerCase();
     return haystack.includes(searchTerm);
   });
   const pageResult = AppUI.paginate(filtered, currentPage, pageSize);
@@ -216,9 +216,7 @@ function getChangeClass(label) {
 }
 
 function getTableSpec(tableName, log) {
-  const withActor = (columns) => tableName === "StudentMeasurement"
-    ? columns
-    : [...columns, { label: "異動帳號", value: () => formatAuditActor(log) }];
+  const withActor = (columns) => [...columns, { label: "異動人", value: () => formatAuditActor(log) }];
   if (tableName === "Student") {
     return withActor([
       { label: "建立時間", value: (value) => formatDate(readValue(value, "created_at", "createdAt")) },
@@ -251,7 +249,7 @@ function getTableSpec(tableName, log) {
     ]);
   }
   if (tableName === "StudentMeasurement") {
-    return [
+    return withActor([
       { label: "日期", value: (value) => formatDate(readValue(value, "measurement_date", "measurementDate")) },
       { label: "學生姓名", value: (value) => formatMeasurementPersonName(value) },
       { label: "身高", value: (value) => formatNumber(readValue(value, "height_cm", "heightCm")) },
@@ -261,7 +259,7 @@ function getTableSpec(tableName, log) {
       { label: "體重PR", value: (value) => formatMeasurementPercentile(value, "weight") },
       { label: "與前次差", value: (value) => formatMeasurementDelta(value, "weight_kg", "weightKg") },
       { label: "量測地點", value: (value) => readValue(value, "location") },
-    ];
+    ]);
   }
   return withActor([
     { label: "建立時間", value: (value) => formatDate(readValue(value, "created_at", "createdAt")) },

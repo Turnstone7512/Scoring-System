@@ -258,7 +258,7 @@ function renderEmptyV2ItemCells() {
 function renderTransactions() {
   const filtered = transactions.filter((transaction) => {
     const itemLabel = getTransactionItemLabel(transaction);
-    const haystack = `${transaction.student?.name || ""} ${itemLabel} ${transaction.type} ${transaction.scoreChange}`.toLowerCase();
+    const haystack = `${transaction.student?.name || ""} ${itemLabel} ${transaction.type} ${transaction.scoreChange} ${transaction.changedByAccount || ""}`.toLowerCase();
     return haystack.includes(transactionSearchTerm);
   });
   const sortedTransactions = [...filtered].sort(compareTransactions);
@@ -295,6 +295,7 @@ function renderTransactionRow(transaction) {
       <td>${escapeHtml(itemLabel)}</td>
       <td>${transaction.scoreChange}</td>
       <td>${transaction.runningTotalScore}</td>
+      <td>${escapeHtml(transaction.changedByAccount || "-")}</td>
       <td>
         <div class="card-actions">
           <button type="button" data-edit="${transaction.id}">編輯</button>
@@ -315,6 +316,7 @@ function setupTransactionSortHeaders() {
     ["item", "項目"],
     ["scoreChange", "異動點數"],
     ["runningTotalScore", "結餘點數"],
+    ["changedByAccount", "異動人"],
   ];
   columns.forEach(([key, label], index) => {
     const header = headers[index];

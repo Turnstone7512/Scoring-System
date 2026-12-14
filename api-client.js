@@ -271,7 +271,23 @@
     const scoreItemIds = params.getAll("scoreItemId");
     if (scoreItemIds.length) path += `&score_item_id=in.(${scoreItemIds.map(encodeURIComponent).join(",")})`;
     const rows = await api(path);
-    return rows.map(mapTransaction);
+    const actorByRecordId = await listTransactionActors();
+    return rows.map((row) => mapTransaction({ ...row, changed_by_account: actorByRecordId.get(row.id) || null }));
+  }
+
+  async function listTransactionActors() {
+    const actorByRecordId = new Map();
+    try {
+      const logs = await api("/audit_logs?select=record_id,changed_by_account,created_at&table_name=eq.ScoreTransaction&order=created_at.desc");
+      for (const log of logs) {
+        if (log.record_id && log.changed_by_account && !actorByRecordId.has(log.record_id)) {
+          actorByRecordId.set(log.record_id, log.changed_by_account);
+        }
+      }
+    } catch {
+      // Actor column is best-effort; transactions still load without it.
+    }
+    return actorByRecordId;
   }
 
   async function createTransaction(data) {
@@ -561,6 +577,7 @@
       isDeleted: row.is_deleted,
       createdAt: row.created_at,
       updatedAt: row.updated_at,
+      changedByAccount: row.changed_by_account || null,
       student: row.student ? mapStudent(row.student) : null,
       scoreItem: row.score_item ? mapScoreItem(row.score_item) : (row.score_item_id ? null : {
         id: null,
