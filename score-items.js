@@ -360,7 +360,7 @@ function validateScoreItem(data) {
   if (!["REWARD", "PENALTY", "REDEEM"].includes(data.type)) return { valid: false, field: "type", message: "請選擇類型" };
   if (!data.mainCategory) return { valid: false, field: "mainCategory", message: "請輸入主項目" };
   if (!data.subCategory) return { valid: false, field: "subCategory", message: "請輸入子項目" };
-  if (!Number.isInteger(data.score) || data.score <= 0) return { valid: false, field: "score", message: "點數必須是正整數" };
+  if (!Number.isInteger(data.score) || data.score < 0) return { valid: false, field: "score", message: "點數必須是非負整數" };
   return { valid: true };
 }
 

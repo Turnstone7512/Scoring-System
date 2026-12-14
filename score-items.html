@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>獎懲項目異動</title>
-    <link rel="stylesheet" href="styles.css?v=20261211-0010" />
+    <link rel="stylesheet" href="styles.css?v=20261214-0010" />
     <link rel="stylesheet" href="score-items.css?v=20260617-0145" />
   </head>
   <body class="theme-score-items">
@@ -34,7 +34,7 @@
         </table>
         <div id="emptyScoreItems" class="empty-state hidden">目前沒有項目</div>
       </section>
-      <div class="page-version">20261211-0010</div>
+      <div class="page-version">20261214-0010</div>
     </main>
     <section class="score-items-page viewer-only"><div class="empty-state">請切換為 Admin 後再維護項目。</div></section>
     <dialog id="scoreItemDialog" class="modal">
@@ -46,17 +46,17 @@
         <label>主項目<input id="mainCategory" name="mainCategory" type="text" required maxlength="80" /></label>
         <label>子項目<input id="subCategory" name="subCategory" type="text" required maxlength="80" /></label>
         <label id="imageUrlLabel">圖片網址<input id="imageUrl" name="imageUrl" type="url" placeholder="https://example.com/image.jpg" /></label>
-        <label>點數<input id="score" name="score" type="number" min="1" step="1" required /></label>
+        <label>點數<input id="score" name="score" type="number" min="0" step="1" required /></label>
         <label class="pinned-checkbox-label"><span>置頂</span><input id="isPinned" name="isPinned" type="checkbox" /></label>
-        <p class="meta">懲罰與兌換獎品請輸入正整數，系統會自動視為減分項。</p>
+        <p class="meta">懲罰與兌換獎品請輸入非負整數，系統會自動視為減分項；獎勵可填 0 點。</p>
         <p id="formError" class="error-text hidden"></p>
         <div class="form-actions"><button type="submit">儲存</button><button id="cancelScoreItemForm" class="secondary-button" type="button">取消</button></div>
       </form>
     </dialog>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="config.js?v=20261211-0010"></script>
-    <script src="api-client.js?v=20261211-0010"></script>
-    <script src="auth.js?v=20261211-0010"></script>
+    <script src="config.js?v=20261214-0010"></script>
+    <script src="api-client.js?v=20261214-0010"></script>
+    <script src="auth.js?v=20261214-0010"></script>
     <script src="ui-utils.js"></script>
     <script src="score-items.js?v=20260617-0145"></script>
   </body>

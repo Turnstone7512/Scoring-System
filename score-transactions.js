@@ -570,7 +570,7 @@ function validateTransaction(data, quantity) {
   if (!data.studentId) return { valid: false, field: "studentId", message: "請選擇學生" };
   if (!data.scoreItemId) return { valid: false, field: "scoreItemId", message: "請選擇項目" };
   if (!Number.isInteger(quantity) || quantity <= 0) return { valid: false, field: "quantity", message: "數量必須是正整數" };
-  if (!Number.isInteger(data.scoreChange) || data.scoreChange <= 0) return { valid: false, field: "scoreChange", message: "點數必須是正整數" };
+  if (!Number.isInteger(data.scoreChange) || data.scoreChange < 0) return { valid: false, field: "scoreChange", message: "點數必須是非負整數" };
   if (!isValidDate(data.transactionDate)) return { valid: false, field: "transactionDate", message: "請選擇生效日期" };
   return { valid: true };
 }
