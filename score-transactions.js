@@ -511,7 +511,7 @@ async function saveSettlement(event) {
 
 async function deleteTransaction(id) {
   const transaction = transactions.find((entry) => entry.id === id);
-  if (!transaction || !confirm("確定要刪除這筆點數異動嗎？")) return;
+  if (!transaction || !(await AppUI.confirmDialog("確定要刪除這筆點數異動嗎？"))) return;
   AppUI.showLoading("刪除點數異動...");
   try {
     await requestJson(`/api/score-transactions/${id}`, { method: "DELETE" });

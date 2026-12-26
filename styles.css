@@ -565,3 +565,35 @@ button:disabled {
     flex-direction: column;
   }
 }
+
+.app-confirm {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 18px;
+  position: fixed;
+  z-index: 60;
+}
+
+.app-confirm-box {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  max-width: 420px;
+  padding: 20px;
+  width: 100%;
+}
+
+.app-confirm-message {
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.app-confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}

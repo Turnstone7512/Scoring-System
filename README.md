@@ -12,6 +12,7 @@ Static frontend for the scoring system. The frontend can be deployed to GitHub P
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| 20261226-0020 | 2026-12-26 | 刪除確認改用站內對話框，取代瀏覽器原生 confirm。 |
 | 20261226-0010 | 2026-12-26 | 新增 2Mumu 管理員登入選項。 |
 | 20261215-0010 | 2026-12-15 | 異動人改顯示帳號名稱，不顯示 email。 |
 | 20261214-0020 | 2026-12-14 | 異動紀錄新增「異動人」欄位，顯示執行該筆異動的帳號。 |

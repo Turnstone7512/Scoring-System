@@ -248,7 +248,7 @@ async function saveStudent(event) {
 
 async function deleteStudent(id) {
   const student = students.find((entry) => entry.id === id);
-  if (!student || !confirm(`確定要刪除「${student.name}」嗎？`)) return;
+  if (!student || !(await AppUI.confirmDialog(`確定要刪除「${student.name}」嗎？`))) return;
   AppUI.showLoading("刪除學生...");
   try {
     await requestJson(`/api/students/${id}`, { method: "DELETE" });

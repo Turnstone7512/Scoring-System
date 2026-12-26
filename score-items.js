@@ -325,7 +325,7 @@ async function saveScoreItem(event) {
 
 async function deleteScoreItem(id) {
   const item = scoreItems.find((entry) => entry.id === id);
-  if (!item || !confirm(`確定要刪除「${item.mainCategory} - ${item.subCategory}」嗎？`)) return;
+  if (!item || !(await AppUI.confirmDialog(`確定要刪除「${item.mainCategory} - ${item.subCategory}」嗎？`))) return;
   AppUI.showLoading("刪除項目...");
   try {
     await requestJson(`/api/score-items/${id}`, { method: "DELETE" });

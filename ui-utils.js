@@ -32,6 +32,30 @@ window.AppUI = {
     setTimeout(() => toast.remove(), 3200);
   },
 
+  confirmDialog(message) {
+    return new Promise((resolve) => {
+      let overlay = document.querySelector("#appConfirm");
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "appConfirm";
+        overlay.className = "app-confirm hidden";
+        overlay.innerHTML = `<div class="app-confirm-box" role="alertdialog" aria-modal="true"><p class="app-confirm-message"></p><div class="app-confirm-actions"><button class="secondary-button" type="button" data-confirm="cancel">取消</button><button class="danger-button" type="button" data-confirm="ok">確定</button></div></div>`;
+        document.body.appendChild(overlay);
+      }
+      overlay.querySelector(".app-confirm-message").textContent = message;
+      overlay.classList.remove("hidden");
+      const done = (value) => {
+        overlay.classList.add("hidden");
+        overlay.querySelector("[data-confirm='ok']").onclick = null;
+        overlay.querySelector("[data-confirm='cancel']").onclick = null;
+        resolve(value);
+      };
+      overlay.querySelector("[data-confirm='ok']").onclick = () => done(true);
+      overlay.querySelector("[data-confirm='cancel']").onclick = () => done(false);
+      overlay.querySelector("[data-confirm='cancel']").focus();
+    });
+  },
+
   paginate(items, page, pageSize) {
     const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
     const safePage = Math.min(Math.max(1, page), totalPages);

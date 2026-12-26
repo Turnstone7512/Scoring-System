@@ -208,7 +208,7 @@ async function saveAccount(event) {
 
 async function deleteAccount(id) {
   const account = accounts.find((entry) => entry.id === id);
-  if (!account || !confirm(`確定要刪除帳號「${account.account}」嗎？`)) return;
+  if (!account || !(await AppUI.confirmDialog(`確定要刪除帳號「${account.account}」嗎？`))) return;
   AppUI.showLoading("刪除帳號...");
   try {
     await requestJson(`/api/user-accounts/${id}`, { method: "DELETE" });

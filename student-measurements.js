@@ -816,7 +816,7 @@ async function deleteMeasurement() {
   const label = row
     ? `${formatDate(row.measurementDate)} ${getMeasurementPerson(row)?.name || ""}`.trim()
     : "這筆身高體重資料";
-  if (!window.confirm(`確定要刪除 ${label} 嗎？`)) return;
+  if (!(await AppUI.confirmDialog(`確定要刪除 ${label} 嗎？`))) return;
 
   AppUI.showLoading("刪除身高體重資料...");
   try {
