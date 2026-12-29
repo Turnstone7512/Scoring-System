@@ -1515,7 +1515,7 @@ function parseDateParts(value) {
 }
 
 function formatNumber(value) {
-  return value === null || value === undefined || value === "" ? "-" : Number(value).toFixed(1).replace(/\.0$/, "");
+  return value === null || value === undefined || value === "" ? "-" : Number(value).toFixed(2).replace(/\.?0+$/, "");
 }
 
 function showFormError(message) {
